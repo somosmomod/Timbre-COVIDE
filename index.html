@@ -110,7 +110,7 @@ var SEED=[
  {n:"Lucía Pereira",num:"203",dir:"Bloque B, Apto 3",tel:"59899333333"},
  {n:"Jorge Silva",num:"204",dir:"Bloque B, Apto 4",tel:"59899444444"},
  {n:"Ana Techera",num:"305",dir:"Bloque C, Apto 5",tel:"59899555555"}];
-var REGK="solotimbre_socios",SOCIOS=[];
+var DN={A:"Pedro Indio Arispe",B:"Norteamérica",C:"Polonia",D:"Calle 13 Metros"},REGK="solotimbre_socios",SOCIOS=[];
 function reg(){try{return JSON.parse(localStorage.getItem(REGK))||[]}catch(e){return[]}}
 function refresh(){SOCIOS=SEED.concat(reg())}
 function myNum(){try{return localStorage.getItem("solotimbre_me")||""}catch(e){return""}}
@@ -197,8 +197,8 @@ function permTxt(){$("ns").textContent=("Notification" in window)?({granted:"Act
 $("np").addEventListener("click",function(){if("Notification" in window)Notification.requestPermission().then(permTxt)});
 function renderS(){permTxt();showProf();var me=myNum(),all=load().filter(function(r){return r.to===me});
  var p=all.filter(function(r){return !r.reply}),h=all.filter(function(r){return r.reply});
- $("pend").innerHTML=p.length?p.map(function(r){return '<div class="card" data-id="'+r.id+'"><b>'+esc(r.visitor)+'</b>'+(r.door?' <span class="tag ok">· Puerta '+esc(r.door)+'</span>':'')+' <span class="tag">· '+fmt(r.t)+'</span>'+(r.kind?'<br><span class="tag ok">'+esc(r.kind)+'</span>':'')+(r.msg?'<p>'+esc(r.msg)+'</p>':'')+(r.audio?'<audio controls src="'+r.audio+'"></audio>':'')+(r.call?'<p class="tag ok">Pide llamada por WhatsApp</p>':'')+'<div class="row">'+QUICK.map(function(q){return '<button class="g" data-q="'+esc(q)+'">'+esc(q)+'</button>'}).join("")+'</div>'+(r.call?'<div class="row"><button data-q="Te llamo por WhatsApp" data-call="1">📞 Aceptar llamada</button></div>':'')+'</div>'}).join(""):'<p class="tag">Nadie esperando.</p>';
- $("hist").innerHTML=h.length?h.map(function(r){return '<div class="card"><b>'+esc(r.visitor)+'</b>'+(r.door?' <span class="tag ok">· Puerta '+esc(r.door)+'</span>':'')+' <span class="tag">· '+fmt(r.t)+(r.kind?' · '+esc(r.kind):'')+'</span><p class="tag">Respondiste: '+esc(r.reply)+'</p></div>'}).join(""):'<p class="tag">Sin historial todavía.</p>'}
+ $("pend").innerHTML=p.length?p.map(function(r){return '<div class="card" data-id="'+r.id+'"><b>'+esc(r.visitor)+'</b>'+(r.door?' <span class="tag ok">· Acceso '+esc(r.door)+(DN[r.door]?' · '+esc(DN[r.door]):'')+'</span>':'')+' <span class="tag">· '+fmt(r.t)+'</span>'+(r.kind?'<br><span class="tag ok">'+esc(r.kind)+'</span>':'')+(r.msg?'<p>'+esc(r.msg)+'</p>':'')+(r.audio?'<audio controls src="'+r.audio+'"></audio>':'')+(r.call?'<p class="tag ok">Pide llamada por WhatsApp</p>':'')+'<div class="row">'+QUICK.map(function(q){return '<button class="g" data-q="'+esc(q)+'">'+esc(q)+'</button>'}).join("")+'</div>'+(r.call?'<div class="row"><button data-q="Te llamo por WhatsApp" data-call="1">📞 Aceptar llamada</button></div>':'')+'</div>'}).join(""):'<p class="tag">Nadie esperando.</p>';
+ $("hist").innerHTML=h.length?h.map(function(r){return '<div class="card"><b>'+esc(r.visitor)+'</b>'+(r.door?' <span class="tag ok">· Acceso '+esc(r.door)+(DN[r.door]?' · '+esc(DN[r.door]):'')+'</span>':'')+' <span class="tag">· '+fmt(r.t)+(r.kind?' · '+esc(r.kind):'')+'</span><p class="tag">Respondiste: '+esc(r.reply)+'</p></div>'}).join(""):'<p class="tag">Sin historial todavía.</p>'}
 $("pend").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;
  var id=b.closest(".card").dataset.id,a=load();
  a.forEach(function(r){if(r.id===id){r.reply=b.dataset.q;r.callOk=!!b.dataset.call;r.audio=null}});save(a);renderS()});
@@ -207,9 +207,9 @@ $("pend").addEventListener("click",function(e){var b=e.target.closest("button");
 function poll(){var a=load();
  a.forEach(function(r){if(!seen[r.id]){seen[r.id]=1;
   if(!r.reply&&r.to===myNum()&&!DOOR&&"Notification" in window&&Notification.permission==="granted")
-   try{new Notification("🔔 "+r.visitor+" está afuera"+(r.door?" · Puerta "+r.door:""),{body:(r.kind?r.kind+" · ":"")+(r.msg||"Tocó el timbre")})}catch(e){}}});
+   try{new Notification("🔔 "+r.visitor+" está afuera"+(r.door?" · Acceso "+r.door+(DN[r.door]?" · "+DN[r.door]:""):""),{body:(r.kind?r.kind+" · ":"")+(r.msg||"Tocó el timbre")})}catch(e){}}});
  if(!DOOR)renderS();else showReply()}
 a=load();load().forEach(function(r){seen[r.id]=1});
-$("dl").textContent=DOOR?"PUERTA "+DOOR:"";refresh();window.addEventListener("storage",poll);setInterval(poll,3000);route();
+$("dl").textContent=DOOR?"ACCESO "+DOOR+" · "+DN[DOOR].toUpperCase():"";refresh();window.addEventListener("storage",poll);setInterval(poll,3000);route();
 if("serviceWorker" in navigator)window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});
 </script></body></html>
