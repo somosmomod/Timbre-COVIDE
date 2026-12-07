@@ -59,12 +59,13 @@ details.card ol{margin:10px 0 0;padding-left:18px;color:var(--mut);font-size:14p
 .priv{font:12px Inter,system-ui,sans-serif;color:var(--mut);margin:8px 0 0}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .chip.on{background:linear-gradient(135deg,#4cc9f0,#6d7cff);color:#04101c;border-color:transparent}
+.tabs{display:none}
 </style></head><body><main>
 <h1>🔔 Solo Timbre</h1>
 <p class="s">Cooperativa · aviso rápido a los socios</p>
 <div class="tabs"><a id="tv" href="#visitante">Visitante</a><a id="ts" href="#socio">Soy socio</a></div>
 
-<section id="v"><a href="#socio" class="tag" style="display:block;text-align:right;color:var(--mut)">Soy socio →</a><div id="dl" style="font:700 13px Inter,system-ui,sans-serif;letter-spacing:1.5px;color:var(--gold)"></div>
+<section id="v"><div id="dl" style="font:700 13px Inter,system-ui,sans-serif;letter-spacing:1.5px;color:var(--gold)"></div>
  <div class="card" id="vf"><div class="steps"><div><b>1</b>Escribí tu nombre</div><div><b>2</b>Buscá a quién visitás</div><div><b>3</b>Tocá el timbre y esperá</div></div><p class="priv">🔒 No guardamos tus datos: al recibir la respuesta se borra todo.</p>
   <label>¿Quién sos?</label><div class="row" id="kinds" style="margin-top:0"><button class="g chip" data-k="DELIVERY">🛵 Delivery</button><button class="g chip" data-k="MÉDICO">🩺 Médico</button><button class="g chip" data-k="VISITA">👋 Visita</button><button class="g chip" data-k="OTRO">✨ Otro</button></div>
   <input id="vk" class="hide" placeholder="¿Qué otra opción? Ej: Plomero, Correo" style="margin-top:10px">
@@ -122,7 +123,7 @@ function esc(t){var d=document.createElement("div");d.textContent=t;return d.inn
 function norm(t){return t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")}
 function fmt(t){return new Date(t).toLocaleString("es-UY",{hour:"2-digit",minute:"2-digit",day:"2-digit",month:"2-digit"})}
 
-function route(){var h=location.hash==="#socio";
+function route(){var h=!DOOR;
  $("v").classList.toggle("hide",h);$("s").classList.toggle("hide",!h);
  $("tv").classList.toggle("on",!h);$("ts").classList.toggle("on",h);if(h)renderS()}
 window.addEventListener("hashchange",route);
@@ -205,9 +206,9 @@ $("pend").addEventListener("click",function(e){var b=e.target.closest("button");
 /* Aviso en vivo (misma pestaña/dispositivo en esta demo) */
 function poll(){var a=load();
  a.forEach(function(r){if(!seen[r.id]){seen[r.id]=1;
-  if(!r.reply&&r.to===myNum()&&location.hash==="#socio"&&"Notification" in window&&Notification.permission==="granted")
+  if(!r.reply&&r.to===myNum()&&!DOOR&&"Notification" in window&&Notification.permission==="granted")
    try{new Notification("🔔 "+r.visitor+" está afuera"+(r.door?" · Puerta "+r.door:""),{body:(r.kind?r.kind+" · ":"")+(r.msg||"Tocó el timbre")})}catch(e){}}});
- if(location.hash==="#socio")renderS();else showReply()}
+ if(!DOOR)renderS();else showReply()}
 a=load();load().forEach(function(r){seen[r.id]=1});
 $("dl").textContent=DOOR?"PUERTA "+DOOR:"";refresh();window.addEventListener("storage",poll);setInterval(poll,3000);route();
 if("serviceWorker" in navigator)window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});
