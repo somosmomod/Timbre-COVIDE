@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Solo Timbre</title>
+<title>Timbre COVIDE</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#060912">
 <link rel="icon" href="icon-192.png">
@@ -60,17 +60,20 @@ details.card ol{margin:10px 0 0;padding-left:18px;color:var(--mut);font-size:14p
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .chip.on{background:linear-gradient(135deg,#4cc9f0,#6d7cff);color:#04101c;border-color:transparent}
 .tabs{display:none}
-</style></head><body><main>
-<h1>🔔 Solo Timbre</h1>
-<p class="s">Cooperativa · aviso rápido a los socios</p>
-<div class="tabs"><a id="tv" href="#visitante">Visitante</a><a id="ts" href="#socio">Soy socio</a></div>
 
-<section id="v"><div id="dl" style="font:700 13px Inter,system-ui,sans-serif;letter-spacing:1.5px;color:var(--gold)"></div>
+.mini{padding:8px 10px;font-size:13px}
+.rowi{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);font:14px Inter,system-ui,sans-serif}
+</style></head><body>
+<main>
+<h1>🔔 Timbre COVIDE</h1>
+<p class="s">Cooperativa · aviso rápido a los socios</p>
+
+<section id="v" class="hide"><div id="dl" style="font:700 13px Inter,system-ui,sans-serif;letter-spacing:1.5px;color:var(--gold)"></div>
  <div class="card" id="vf"><div class="steps"><div><b>1</b>Escribí tu nombre</div><div><b>2</b>Buscá a quién visitás</div><div><b>3</b>Tocá el timbre y esperá</div></div><p class="priv">🔒 No guardamos tus datos: al recibir la respuesta se borra todo.</p>
   <label>¿Quién sos?</label><div class="row" id="kinds" style="margin-top:0"><button class="g chip" data-k="DELIVERY">🛵 Delivery</button><button class="g chip" data-k="MÉDICO">🩺 Médico</button><button class="g chip" data-k="VISITA">👋 Visita</button><button class="g chip" data-k="OTRO">✨ Otro</button></div>
   <input id="vk" class="hide" placeholder="¿Qué otra opción? Ej: Plomero, Correo" style="margin-top:10px">
   <label>Tu nombre</label><input id="vn" placeholder="Nombre" autocomplete="name">
-  <label>¿A quién buscás?</label><input id="vq" placeholder="Nombre, cédula, N.º de socio o dirección" autocomplete="off">
+  <label>¿A quién buscás?</label><input id="vq" placeholder="Nombre, cédula o dirección" autocomplete="off">
   <div id="res"></div>
   <div id="vo" class="hide">
    <label>Mensaje (opcional)</label><textarea id="vm" rows="2" placeholder="Ej: Vengo a dejar un paquete"></textarea>
@@ -79,137 +82,204 @@ details.card ol{margin:10px 0 0;padding-left:18px;color:var(--mut);font-size:14p
    <label class="opt" style="margin-top:12px"><input type="checkbox" id="wc" style="width:auto"><span>Pedir llamada por WhatsApp<small>El socio decide si acepta</small></span></label>
    <button class="full" id="send">Tocar el timbre</button>
   </div>
+  <p class="tag" id="verr" style="color:#e57373"></p>
  </div>
- <div class="card hide" id="vs"><div class="bell">🔔</div><p id="vt" style="text-align:center"></p><p id="vr" class="ok" style="text-align:center;font:600 17px system-ui,sans-serif"></p><div id="vw"></div><button class="g full" id="again">Nuevo aviso</button></div>
+ <div class="card hide" id="vs"><div class="bell">🔔</div><p id="vt" style="text-align:center"></p><p id="vr" class="ok" style="text-align:center;font:600 17px system-ui,sans-serif"></p><div id="vw" style="text-align:center"></div><button class="g full" id="again">Cerrar</button></div>
 </section>
 
 <section id="s" class="hide">
- <details class="card"><summary>¿Cómo se usa?</summary><ol><li>Registrá tu casa una sola vez: tus datos y quiénes viven con vos.</li><li>Activá las notificaciones para enterarte aunque la app esté cerrada.</li><li>Cuando alguien toque el timbre, vas a ver quién es, su mensaje o audio.</li><li>Respondé con un toque: “Ya voy”, “No estoy en casa”, o aceptá la llamada.</li><li>Todo queda guardado en tu historial.</li></ol></details>
+ <details class="card"><summary>¿Cómo se usa?</summary><ol><li>Registrá tu casa una sola vez con tus datos.</li><li>Activá las notificaciones para enterarte aunque la app esté cerrada.</li><li>Cuando alguien toque el timbre, vas a ver quién es, en qué acceso, y su mensaje o audio.</li><li>Respondé con un toque: “Ya voy”, “No estoy en casa”, o aceptá la llamada.</li><li>Todo queda guardado en tu historial.</li></ol></details>
  <div class="card" id="regc">
-  <b>Registrá tu casa</b><p class="tag">Así los visitantes te encuentran por nombre, dirección o N.º de socio.</p>
-  <label>Tu nombre (titular)</label><input id="rn" placeholder="Nombre y apellido">
-  <label>N.º de socio</label><input id="rnum" inputmode="numeric">
-  <label>Cédula de identidad</label><input id="rci" inputmode="numeric" placeholder="Solo números">
-  <label>Dirección</label><input id="rd" placeholder="Ej: Bloque A, Apto 1">
-  <label>WhatsApp (con código de país)</label><input id="rt" inputmode="tel" placeholder="59899123456">
+  <b>Registrá tu casa</b><p class="tag">Así los visitantes te encuentran por nombre o dirección.</p>
+  <div id="rauth"><label>N.º de socio</label><input id="rnum" inputmode="numeric"><label>Nombre y apellido</label><input id="rnom" autocomplete="name"></div>
+  <label>Cédula de identidad (no se muestra a los visitantes)</label><input id="rci" inputmode="numeric" placeholder="Solo números">
+  <label>Dirección</label><input id="rd" placeholder="Ej: Norte América 2041">
+  <label>Teléfono / WhatsApp (con código de país)</label><input id="rt" inputmode="tel" placeholder="59899123456">
   <label>¿Quiénes viven en tu casa? (uno por línea)</label><textarea id="rf" rows="3"></textarea>
-  <p class="tag" id="rerr" style="color:#e57373"></p><button class="full" id="rsave">Guardar</button>
+  <p class="tag" id="rerr" style="color:#e57373"></p><button class="full" id="rsave">Registrarme</button><button class="g full hide" id="rcancel">Cancelar</button>
  </div>
  <div class="card hide" id="profc"><div id="profi"></div><div class="row"><button class="g" id="redit">Editar mis datos</button></div></div>
- <div class="card"><div class="row" style="margin:0"><button id="np">🔔 Activar notificaciones</button><span class="tag" id="ns"></span></div></div>
- <h2 style="font-size:18px;color:var(--gold)">Esperando afuera</h2><div id="pend"></div>
- <h2 style="font-size:18px;color:var(--gold)">Historial</h2><div id="hist"></div>
+ <div class="card hide" id="npc"><div class="row" style="margin:0"><button id="np">🔔 Activar notificaciones</button><span class="tag" id="ns"></span></div></div>
+ <div id="lists" class="hide"><h2 style="font-size:18px">Esperando afuera</h2><div id="pend"></div><h2 style="font-size:18px">Historial</h2><div id="hist"></div></div>
 </section>
 
-<p class="tag" style="text-align:center;margin-top:24px">Prototipo de demostración · datos de ejemplo guardados en este dispositivo</p>
+<section id="a" class="hide">
+ <div class="card" id="alog"><b>Administrador</b><label>Clave</label><input id="apw" type="password" autocomplete="current-password"><button class="full" id="ago">Entrar</button><p class="tag" id="aerr" style="color:#e57373"></p></div>
+ <div id="apan" class="hide">
+  <div class="card"><b>Cargar socios</b><p class="tag">Opcional: los socios también se registran solos. Excel o CSV: A nombre y apellido, B N.º de socio.</p><input type="file" id="afile" accept=".xlsx,.xls,.csv"><p class="tag" id="aimp"></p>
+   <label>O agregar uno solo</label><div class="row" style="margin-top:0"><input id="asn" placeholder="Nombre y apellido" style="flex:1"><input id="asnum" placeholder="N.º" inputmode="numeric" style="width:80px"><button id="asadd">Agregar</button></div></div>
+  <div class="card"><b>Socios</b><div id="alist"></div></div>
+  <div class="card"><b>Accesos y QR</b><div id="adoors"></div><div class="row"><input id="adl" placeholder="Letra" style="width:80px" maxlength="3"><input id="adn" placeholder="Calle o nombre" style="flex:1"><button id="ads">Guardar</button></div></div>
+ </div>
+</section>
 </main>
 <script>
-var SEED=[
- {n:"María Fernández",num:"101",dir:"Bloque A, Apto 1",tel:"59899111111"},
- {n:"Carlos Rodríguez",num:"102",dir:"Bloque A, Apto 2",tel:"59899222222"},
- {n:"Lucía Pereira",num:"203",dir:"Bloque B, Apto 3",tel:"59899333333"},
- {n:"Jorge Silva",num:"204",dir:"Bloque B, Apto 4",tel:"59899444444"},
- {n:"Ana Techera",num:"305",dir:"Bloque C, Apto 5",tel:"59899555555"}];
-var DN={A:"Pedro Indio Arispe",B:"Norteamérica",C:"Polonia",D:"Calle 13 Metros"},REGK="solotimbre_socios",SOCIOS=[];
-function reg(){try{return JSON.parse(localStorage.getItem(REGK))||[]}catch(e){return[]}}
-function refresh(){SOCIOS=SEED.concat(reg())}
-function myNum(){try{return localStorage.getItem("solotimbre_me")||""}catch(e){return""}}
-var QUICK=["Ya voy, estoy yendo","Dame 5 minutos","No estoy en casa","Dejalo en portería"];
-var DOOR=(function(){var m=/^#puerta-([a-d])$/i.exec(location.hash)||/[?&]puerta=([a-d])/i.exec(location.search);return m?m[1].toUpperCase():""})(),KEY="solotimbre_v1",$=function(i){return document.getElementById(i)};
-function load(){try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return[]}}
-function save(a){try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}}
-var mem=load(),sel=null,audioData=null,myId=null,seen={};
+var API="https://timbre-covide.somos-momo-d.workers.dev";
+var CFG={apiKey:"AIzaSyBCBENlMqT-8132pOgNKz44PO0Zj_EOCuc",authDomain:"timbre-covide.firebaseapp.com",projectId:"timbre-covide",storageBucket:"timbre-covide.firebasestorage.app",messagingSenderId:"156370055673",appId:"1:156370055673:web:053f8a11d2b4c53b868d28"};
+var VAPID="BILSJPwjjNZgaRzYyueE-91Hf_JfrN9MHIcEtrVRuTrWMji_QpGU-s3T0IyQdjlcM_9hN2sNXaCLxVeyekLS6PY";
+var $=function(i){return document.getElementById(i)};
+var Q=new URLSearchParams(location.search);
+var DOOR=(Q.get("puerta")||"").toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,3),ADMIN=Q.has("admin");
 function esc(t){var d=document.createElement("div");d.textContent=t;return d.innerHTML}
-function norm(t){return t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")}
 function fmt(t){return new Date(t).toLocaleString("es-UY",{hour:"2-digit",minute:"2-digit",day:"2-digit",month:"2-digit"})}
-
-function route(){var h=!DOOR;
- $("v").classList.toggle("hide",h);$("s").classList.toggle("hide",!h);
- $("tv").classList.toggle("on",!h);$("ts").classList.toggle("on",h);if(h)renderS()}
-window.addEventListener("hashchange",route);
-
-/* Visitante */
-$("vq").addEventListener("input",function(){
- var q=norm(this.value.trim());sel=null;$("vo").classList.add("hide");
- if(!q){$("res").innerHTML="";return}
- var r=SOCIOS.filter(function(s){return norm(s.n+" "+(s.fam||[]).join(" ")+" "+s.num+" "+s.dir+" "+(s.ci||"")).indexOf(q)>-1});
- $("res").innerHTML=r.length?r.map(function(s){return '<div class="opt" data-n="'+s.num+'"><b>'+esc(s.n)+'</b><small>N.º '+s.num+' · '+esc(s.dir)+((s.fam&&s.fam.length)?'<br>Viven: '+esc(s.fam.join(", ")):"")+'</small></div>'}).join(""):'<p class="tag">Sin resultados</p>'});
-$("res").addEventListener("click",function(e){var o=e.target.closest(".opt");if(!o)return;
- sel=SOCIOS.filter(function(s){return s.num===o.dataset.n})[0];
- $("res").innerHTML='<div class="opt" style="border-color:var(--gold)"><b>'+esc(sel.n)+'</b><small>'+esc(sel.dir)+'</small></div>';
- $("vo").classList.remove("hide")});
-
-var kind="";
-$("kinds").addEventListener("click",function(e){var b=e.target.closest(".chip");if(!b)return;kind=b.dataset.k;
- document.querySelectorAll(".chip").forEach(function(c){c.classList.toggle("on",c===b)});
- $("vk").classList.toggle("hide",kind!=="OTRO");if(kind==="OTRO")$("vk").focus()});
-var mr=null,chunks=[];
-$("rec").addEventListener("click",function(){
- if(mr&&mr.state==="recording"){mr.stop();return}
- if(!navigator.mediaDevices||!window.MediaRecorder){$("rs").textContent="Audio no disponible aquí";return}
- navigator.mediaDevices.getUserMedia({audio:true}).then(function(st){
-  chunks=[];mr=new MediaRecorder(st);
-  mr.ondataavailable=function(e){chunks.push(e.data)};
-  mr.onstop=function(){st.getTracks().forEach(function(t){t.stop()});
-   var fr=new FileReader();fr.onload=function(){audioData=fr.result;$("ap").src=audioData;$("ap").classList.remove("hide");$("rs").textContent="Audio listo";$("rec").textContent="🎤 Grabar de nuevo"};
-   fr.readAsDataURL(new Blob(chunks,{type:mr.mimeType}))};
-  mr.start();$("rec").textContent="⏹ Detener";$("rs").textContent="Grabando…";
-  setTimeout(function(){if(mr&&mr.state==="recording")mr.stop()},30000)
- }).catch(function(){$("rs").textContent="Sin permiso de micrófono"})});
-
-$("send").addEventListener("click",function(){
- var nm=$("vn").value.trim();if(!kind){$("kinds").scrollIntoView({block:"center"});return}
- var kt=kind==="OTRO"?$("vk").value.trim():kind;if(!kt){$("vk").focus();return}
- if(!nm){$("vn").focus();return}
- if(!sel)return;
- var r={id:"r"+Date.now(),visitor:nm,kind:kt,door:DOOR,to:sel.num,msg:$("vm").value.trim(),audio:audioData,call:$("wc").checked,t:Date.now(),reply:null};
- mem=load();mem.unshift(r);save(mem);myId=r.id;
- $("vf").classList.add("hide");$("vs").classList.remove("hide");
- $("vt").textContent="Avisamos a "+sel.n+". Esperá un momento.";$("vr").textContent="";
- $("vw").innerHTML="";showReply()});
-function showReply(){if(!myId)return;var r=load().filter(function(x){return x.id===myId})[0];if(!r||!r.reply)return;
- $("vr").textContent="“"+r.reply+"”";if(!wt)wt=setTimeout(wipe,r.callOk?20000:7000);
- var s=SOCIOS.filter(function(x){return x.num===r.to})[0];
- if(r.call&&r.callOk&&s)$("vw").innerHTML='<a href="https://wa.me/'+s.tel+'" style="color:var(--ok)">📞 Llamar por WhatsApp</a>'}
-var wt=null;
-function wipe(){clearTimeout(wt);wt=null;myId=null;audioData=null;sel=null;chunks=[];
- kind="";$("vk").value="";$("vk").classList.add("hide");document.querySelectorAll(".chip").forEach(function(c){c.classList.remove("on")});
- $("vn").value="";$("vq").value="";$("vm").value="";$("wc").checked=false;
- $("ap").removeAttribute("src");$("ap").classList.add("hide");$("rs").textContent="";$("rec").textContent="🎤 Grabar audio";
- $("res").innerHTML="";$("vo").classList.add("hide");$("vt").textContent="";$("vr").textContent="";$("vw").innerHTML="";
- $("vs").classList.add("hide");$("vf").classList.remove("hide")}
-$("again").addEventListener("click",wipe);
-
-/* Socio */
-function myProf(){var n=myNum();return reg().filter(function(s){return s.num===n})[0]}
-function showProf(){var p=myProf();$("regc").classList.toggle("hide",!!p);$("profc").classList.toggle("hide",!p);
- if(p)$("profi").innerHTML='<b>'+esc(p.n)+'</b><br><span class="tag">N.º '+esc(p.num)+' · '+esc(p.dir)+'<br>Viven: '+esc((p.fam||[]).join(", ")||"—")+'</span>'}
-$("rsave").addEventListener("click",function(){
- var p={n:$("rn").value.trim(),num:$("rnum").value.trim(),ci:$("rci").value.replace(/\D/g,""),dir:$("rd").value.trim(),tel:$("rt").value.replace(/\D/g,""),fam:$("rf").value.split("\n").map(function(x){return x.trim()}).filter(Boolean)};
- if(!p.n||!p.num||!p.dir){$("rerr").textContent="Completá nombre, N.º de socio y dirección";return}
- var a=reg().filter(function(s){return s.num!==p.num});a.push(p);
- try{localStorage.setItem(REGK,JSON.stringify(a));localStorage.setItem("solotimbre_me",p.num)}catch(e){}
- $("rerr").textContent="";refresh();renderS()});
-$("redit").addEventListener("click",function(){var p=myProf();if(!p)return;
- $("rn").value=p.n;$("rnum").value=p.num;$("rci").value=p.ci||"";$("rd").value=p.dir;$("rt").value=p.tel;$("rf").value=(p.fam||[]).join("\n");
- try{localStorage.removeItem("solotimbre_me")}catch(e){}showProf()});
-function permTxt(){$("ns").textContent=("Notification" in window)?({granted:"Activadas",denied:"Bloqueadas",default:"Desactivadas"})[Notification.permission]:"No disponible"}
-$("np").addEventListener("click",function(){if("Notification" in window)Notification.requestPermission().then(permTxt)});
-function renderS(){permTxt();showProf();var me=myNum(),all=load().filter(function(r){return r.to===me});
- var p=all.filter(function(r){return !r.reply}),h=all.filter(function(r){return r.reply});
- $("pend").innerHTML=p.length?p.map(function(r){return '<div class="card" data-id="'+r.id+'"><b>'+esc(r.visitor)+'</b>'+(r.door?' <span class="tag ok">· Acceso '+esc(r.door)+(DN[r.door]?' · '+esc(DN[r.door]):'')+'</span>':'')+' <span class="tag">· '+fmt(r.t)+'</span>'+(r.kind?'<br><span class="tag ok">'+esc(r.kind)+'</span>':'')+(r.msg?'<p>'+esc(r.msg)+'</p>':'')+(r.audio?'<audio controls src="'+r.audio+'"></audio>':'')+(r.call?'<p class="tag ok">Pide llamada por WhatsApp</p>':'')+'<div class="row">'+QUICK.map(function(q){return '<button class="g" data-q="'+esc(q)+'">'+esc(q)+'</button>'}).join("")+'</div>'+(r.call?'<div class="row"><button data-q="Te llamo por WhatsApp" data-call="1">📞 Aceptar llamada</button></div>':'')+'</div>'}).join(""):'<p class="tag">Nadie esperando.</p>';
- $("hist").innerHTML=h.length?h.map(function(r){return '<div class="card"><b>'+esc(r.visitor)+'</b>'+(r.door?' <span class="tag ok">· Acceso '+esc(r.door)+(DN[r.door]?' · '+esc(DN[r.door]):'')+'</span>':'')+' <span class="tag">· '+fmt(r.t)+(r.kind?' · '+esc(r.kind):'')+'</span><p class="tag">Respondiste: '+esc(r.reply)+'</p></div>'}).join(""):'<p class="tag">Sin historial todavía.</p>'}
-$("pend").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;
- var id=b.closest(".card").dataset.id,a=load();
- a.forEach(function(r){if(r.id===id){r.reply=b.dataset.q;r.callOk=!!b.dataset.call;r.audio=null}});save(a);renderS()});
-
-/* Aviso en vivo (misma pestaña/dispositivo en esta demo) */
-function poll(){var a=load();
- a.forEach(function(r){if(!seen[r.id]){seen[r.id]=1;
-  if(!r.reply&&r.to===myNum()&&!DOOR&&"Notification" in window&&Notification.permission==="granted")
-   try{new Notification("🔔 "+r.visitor+" está afuera"+(r.door?" · Acceso "+r.door+(DN[r.door]?" · "+DN[r.door]:""):""),{body:(r.kind?r.kind+" · ":"")+(r.msg||"Tocó el timbre")})}catch(e){}}});
- if(!DOOR)renderS();else showReply()}
-a=load();load().forEach(function(r){seen[r.id]=1});
-$("dl").textContent=DOOR?"ACCESO "+DOOR+" · "+DN[DOOR].toUpperCase():"";refresh();window.addEventListener("storage",poll);setInterval(poll,3000);route();
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k)||"";if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){}return""}
+function api(p,b){return fetch(API+p,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)}).then(function(r){return r.json().catch(function(){return{}}).then(function(j){return{ok:r.ok,s:r.status,j:j}})})}
+function lib(src){return new Promise(function(ok,no){var s=document.createElement("script");s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
 if("serviceWorker" in navigator)window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});
-</script></body></html>
+
+/* ===== VISITANTE ===== */
+var kind="",sel=null,RES=[],audioData=null,myId=null,pt=null,wt=null,st=null,mr=null,chunks=[],dead=null;
+function initV(){
+ $("dl").textContent="ACCESO "+DOOR;
+ fetch(API+"/d/"+DOOR).then(function(r){return r.json().then(function(j){return{s:r.status,j:j}})}).then(function(r){
+  if(r.j.nombre)$("dl").textContent="ACCESO "+DOOR+" · "+r.j.nombre.toUpperCase();
+  else if(r.s===404){$("dl").textContent="ACCESO NO VÁLIDO";$("vf").classList.add("hide")}}).catch(function(){});
+ $("kinds").addEventListener("click",function(e){var b=e.target.closest(".chip");if(!b)return;kind=b.dataset.k;
+  document.querySelectorAll(".chip").forEach(function(c){c.classList.toggle("on",c===b)});
+  $("vk").classList.toggle("hide",kind!=="OTRO");if(kind==="OTRO")$("vk").focus()});
+ $("vq").addEventListener("input",function(){sel=null;$("vo").classList.add("hide");clearTimeout(st);var q=this.value.trim();
+  if(q.length<3){$("res").innerHTML=q?'<p class="tag">Escribí al menos 3 letras</p>':"";return}
+  st=setTimeout(function(){api("/search",{q:q}).then(function(r){
+   if(r.s===429){$("res").innerHTML='<p class="tag">Demasiadas búsquedas, esperá un momento</p>';return}
+   RES=(r.j&&r.j.r)||[];
+   $("res").innerHTML=RES.length?RES.map(function(s,i){return '<div class="opt" data-i="'+i+'"><b>'+esc(s.nombre)+'</b><small>'+esc(s.dir)+(s.fam.length?'<br>Viven: '+esc(s.fam.join(", ")):"")+'</small></div>'}).join(""):'<p class="tag">Sin resultados</p>'
+  }).catch(function(){$("res").innerHTML='<p class="tag">Sin conexión</p>'})},350)});
+ $("res").addEventListener("click",function(e){var o=e.target.closest(".opt");if(!o)return;sel=RES[+o.dataset.i];if(!sel)return;
+  $("res").innerHTML='<div class="opt" style="border-color:var(--gold)"><b>'+esc(sel.nombre)+'</b><small>'+esc(sel.dir)+'</small></div>';$("vo").classList.remove("hide")});
+ $("rec").addEventListener("click",function(){
+  if(mr&&mr.state==="recording"){mr.stop();return}
+  if(!navigator.mediaDevices||!window.MediaRecorder){$("rs").textContent="Audio no disponible aquí";return}
+  navigator.mediaDevices.getUserMedia({audio:true}).then(function(s){
+   chunks=[];mr=new MediaRecorder(s,{audioBitsPerSecond:24000});
+   mr.ondataavailable=function(e){chunks.push(e.data)};
+   mr.onstop=function(){s.getTracks().forEach(function(t){t.stop()});var fr=new FileReader();
+    fr.onload=function(){audioData=fr.result;$("ap").src=audioData;$("ap").classList.remove("hide");$("rs").textContent="Audio listo";$("rec").textContent="🎤 Grabar de nuevo"};
+    fr.readAsDataURL(new Blob(chunks,{type:mr.mimeType}))};
+   mr.start();$("rec").textContent="⏹ Detener";$("rs").textContent="Grabando…";
+   setTimeout(function(){if(mr&&mr.state==="recording")mr.stop()},20000)
+  }).catch(function(){$("rs").textContent="Sin permiso de micrófono"})});
+ $("send").addEventListener("click",function(){
+  var nm=$("vn").value.trim(),err=$("verr");err.textContent="";
+  if(!kind){err.textContent="Elegí quién sos";return}
+  var kt=kind==="OTRO"?$("vk").value.trim():kind;if(!kt){$("vk").focus();return}
+  if(!nm){$("vn").focus();return}
+  if(!sel)return;
+  $("send").disabled=true;
+  api("/ring",{sid:sel.sid,visitor:nm,kind:kt,door:DOOR,msg:$("vm").value.trim(),audio:audioData,call:$("wc").checked}).then(function(r){
+   $("send").disabled=false;
+   if(!r.ok){err.textContent=r.j.error||"No se pudo enviar. Probá de nuevo.";return}
+   myId=r.j.id;$("vf").classList.add("hide");$("vs").classList.remove("hide");
+   $("vt").textContent="Avisamos a "+sel.nombre+". Esperá un momento.";
+   pt=setInterval(poll,3000);dead=setTimeout(function(){clearInterval(pt);$("vt").textContent="Nadie respondió todavía. Podés intentar de nuevo.";wt=setTimeout(wipe,8000)},600000)
+  }).catch(function(){$("send").disabled=false;err.textContent="Sin conexión. Probá de nuevo."})});
+ $("again").addEventListener("click",wipe);
+}
+function poll(){if(!myId)return;fetch(API+"/r/"+myId).then(function(r){return r.json()}).then(function(j){
+ if(!j.reply)return;clearInterval(pt);clearTimeout(dead);
+ $("vr").textContent="“"+j.reply+"”";
+ if(j.tel)$("vw").innerHTML='<a href="https://wa.me/'+encodeURIComponent(j.tel)+'" style="color:var(--ok)">📞 Llamar por WhatsApp</a>';
+ wt=setTimeout(wipe,j.tel?20000:7000)}).catch(function(){})}
+function wipe(){clearInterval(pt);clearTimeout(wt);clearTimeout(dead);myId=null;audioData=null;sel=null;RES=[];kind="";chunks=[];
+ ["vn","vq","vm","vk"].forEach(function(i){$(i).value=""});$("vk").classList.add("hide");$("wc").checked=false;
+ document.querySelectorAll(".chip").forEach(function(c){c.classList.remove("on")});
+ $("ap").removeAttribute("src");$("ap").classList.add("hide");$("rs").textContent="";$("rec").textContent="🎤 Grabar audio";
+ $("res").innerHTML="";$("vo").classList.add("hide");$("vt").textContent="";$("vr").textContent="";$("vw").innerHTML="";$("verr").textContent="";
+ $("vs").classList.add("hide");$("vf").classList.remove("hide")}
+
+/* ===== SOCIO ===== */
+var TK=ls("tk"),ME=null,RINGS=[],EDIT=false,DOORN={},QUICK=["Ya voy, estoy yendo","Dame 5 minutos","No estoy en casa","Dejalo en portería"];
+function famList(){return $("rf").value.split("\n").map(function(x){return x.trim()}).filter(Boolean)}
+function showS(){var form=!TK||EDIT;
+ $("regc").classList.toggle("hide",!form);$("profc").classList.toggle("hide",form||!ME);
+ $("rauth").classList.toggle("hide",!!TK);$("rcancel").classList.toggle("hide",!TK);
+ $("rsave").textContent=TK?"Guardar cambios":"Registrarme";
+ $("npc").classList.toggle("hide",!TK);$("lists").classList.toggle("hide",!TK)}
+function permTxt(){$("ns").textContent=("Notification" in window)?({granted:"Activadas",denied:"Bloqueadas",default:"Desactivadas"})[Notification.permission]:"No disponible en este celular"}
+function regToken(){if(!TK||!("Notification" in window)||Notification.permission!=="granted")return;
+ lib("https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js").then(function(){return lib("https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js")}).then(function(){
+  if(!firebase.apps.length)firebase.initializeApp(CFG);var m=firebase.messaging();
+  m.onMessage(function(){inbox()});
+  return navigator.serviceWorker.ready.then(function(reg){return m.getToken({vapidKey:VAPID,serviceWorkerRegistration:reg})})
+ }).then(function(t){if(t)api("/update",{token:TK,fcm:t})}).catch(function(){$("ns").textContent="No se pudieron activar"})}
+function doorName(l){if(!l||DOORN[l]!==undefined)return;DOORN[l]="";fetch(API+"/d/"+l).then(function(r){return r.json()}).then(function(j){DOORN[l]=j.nombre||"";renderS()}).catch(function(){})}
+function inbox(){if(!TK)return;api("/inbox",{token:TK}).then(function(r){
+ if(r.s===401){ls("tk",null);TK="";ME=null;showS();return}
+ if(!r.ok)return;ME=r.j.me;RINGS=r.j.rings||[];renderS();showS()}).catch(function(){})}
+function head(r){return '<b>'+esc(r.visitor)+'</b>'+(r.door?' <span class="tag ok">· Acceso '+esc(r.door)+(DOORN[r.door]?' · '+esc(DOORN[r.door]):'')+'</span>':'')+' <span class="tag">· '+fmt(r.t)+'</span><br><span class="tag ok">'+esc(r.kind)+'</span>'}
+function renderS(){if(!ME)return;
+ $("profi").innerHTML='<b>'+esc(ME.nombre)+'</b><br><span class="tag">N.º '+esc(ME.num)+' · '+esc(ME.dir)+'<br>Viven: '+esc((ME.fam||[]).join(", ")||"—")+'</span>';
+ RINGS.forEach(function(r){doorName(r.door)});
+ var p=RINGS.filter(function(r){return !r.reply}),h=RINGS.filter(function(r){return r.reply});
+ $("pend").innerHTML=p.length?p.map(function(r,i){return '<div class="card" data-id="'+esc(r.id)+'">'+head(r)+(r.msg?'<p>'+esc(r.msg)+'</p>':'')+(r.audio?'<audio controls data-i="'+i+'"></audio>':'')+(r.call?'<p class="tag ok">Pide llamada por WhatsApp</p>':'')+'<div class="row">'+QUICK.map(function(q){return '<button class="g" data-q="'+esc(q)+'">'+esc(q)+'</button>'}).join("")+'</div>'+(r.call?'<div class="row"><button data-q="Te llamo por WhatsApp" data-call="1">📞 Aceptar llamada</button></div>':'')+'</div>'}).join(""):'<p class="tag">Nadie esperando.</p>';
+ $("pend").querySelectorAll("audio").forEach(function(a){a.src=p[+a.dataset.i].audio});
+ $("hist").innerHTML=h.length?h.map(function(r){return '<div class="card">'+head(r)+'<p class="tag">Respondiste: '+esc(r.reply)+'</p></div>'}).join(""):'<p class="tag">Sin historial todavía.</p>'}
+function initS(){
+ permTxt();showS();inbox();regToken();
+ setInterval(function(){if(!document.hidden)inbox()},6000);
+ document.addEventListener("visibilitychange",function(){if(!document.hidden)inbox()});
+ $("np").addEventListener("click",function(){if(!("Notification" in window))return;Notification.requestPermission().then(function(){permTxt();regToken()})});
+ $("rsave").addEventListener("click",function(){
+  var err=$("rerr");err.textContent="";var b={dir:$("rd").value.trim(),fam:famList(),tel:$("rt").value,ci:$("rci").value};
+  if(!b.dir){err.textContent="Completá la dirección";return}
+  if(TK){b.token=TK;if(!b.ci)delete b.ci;api("/update",b).then(function(r){if(!r.ok){err.textContent=r.j.error||"No se pudo guardar";return}EDIT=false;inbox();showS()});return}
+  b.num=$("rnum").value.trim();b.nombre=$("rnom").value.trim();
+  if(!b.num||!b.nombre||!b.ci.trim()||!b.tel.trim()){err.textContent="Completá N.º de socio, nombre, cédula, teléfono y dirección";return}
+  $("rsave").disabled=true;
+  api("/register",b).then(function(r){$("rsave").disabled=false;
+   if(!r.ok){err.textContent=r.j.error||"No se pudo registrar";return}
+   TK=r.j.token;ls("tk",TK);EDIT=false;inbox();regToken();showS()}).catch(function(){$("rsave").disabled=false;err.textContent="Sin conexión"})});
+ $("redit").addEventListener("click",function(){if(!ME)return;$("rd").value=ME.dir;$("rt").value=ME.tel||"";$("rf").value=(ME.fam||[]).join("\n");$("rci").value="";EDIT=true;showS()});
+ $("rcancel").addEventListener("click",function(){EDIT=false;showS()});
+ $("pend").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;
+  api("/reply",{token:TK,id:b.closest(".card").dataset.id,text:b.dataset.q,callOk:!!b.dataset.call}).then(inbox)})}
+
+/* ===== ADMIN ===== */
+var PW="";
+function adm(p,b){return api("/admin/"+p,Object.assign({pass:PW},b||{}))}
+function initA(){
+ $("ago").addEventListener("click",function(){PW=$("apw").value;$("aerr").textContent="";
+  adm("doors").then(function(r){if(!r.ok){$("aerr").textContent=r.j.error||"Error";return}
+   $("alog").classList.add("hide");$("apan").classList.remove("hide");drawDoors(r.j.doors);loadList()}).catch(function(){$("aerr").textContent="Sin conexión"})});
+ $("afile").addEventListener("change",function(){var f=this.files[0];if(!f)return;$("aimp").textContent="Leyendo archivo…";
+  lib("https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js").then(function(){
+   var fr=new FileReader();fr.onload=function(){
+    var wb=XLSX.read(fr.result,{type:"array"}),rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1})
+     .map(function(r){return{nombre:String(r[0]||"").trim(),num:String(r[1]===undefined?"":r[1]).trim(),clave:String(r[2]||"").trim()}})
+     .filter(function(r){return r.nombre&&!isNaN(parseInt(r.num,10))});
+    sendRows(rows,0,0)};fr.readAsArrayBuffer(f)}).catch(function(){$("aimp").textContent="No se pudo leer el archivo"})});
+ $("asadd").addEventListener("click",function(){var n=$("asn").value.trim(),u=$("asnum").value.trim();if(!n||!u)return;
+  sendRows([{nombre:n,num:u,clave:""}],0,0);$("asn").value="";$("asnum").value=""});
+ $("ads").addEventListener("click",function(){var id=$("adl").value.trim().toUpperCase(),n=$("adn").value.trim();if(!id||!n)return;
+  adm("door",{id:id,nombre:n}).then(function(r){if(r.ok){drawDoors(r.j.doors);$("adl").value="";$("adn").value=""}else alert(r.j.error||"Error")})});
+ $("alist").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;
+  if(b.dataset.a==="rm"){if(confirm("¿Eliminar al socio "+b.dataset.n+"?"))adm("remove",{num:b.dataset.n}).then(loadList)}
+  else if(confirm("¿Restablecer el registro del socio "+b.dataset.n+"? Va a tener que registrarse de nuevo."))adm("reset",{num:b.dataset.n}).then(loadList)});
+ $("adoors").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var id=b.dataset.id;
+  if(b.dataset.a==="qr")qrPoster(id,b.dataset.n);
+  else if(confirm("¿Borrar el acceso "+id+"?"))adm("door",{id:id,remove:true}).then(function(r){if(r.ok)drawDoors(r.j.doors)})})}
+function sendRows(rows,i,n){
+ if(i>=rows.length){$("aimp").textContent="Listo: "+n+" socios cargados o actualizados";loadList();return}
+ $("aimp").textContent="Cargando "+Math.min(i+12,rows.length)+" de "+rows.length+"…";
+ adm("import",{rows:rows.slice(i,i+12)}).then(function(r){if(!r.ok){$("aimp").textContent=r.j.error||"Error al cargar";return}sendRows(rows,i+12,n+(r.j.ok||0))})}
+function loadList(){adm("list").then(function(r){if(!r.ok)return;var l=r.j.socios||[];
+ $("alist").innerHTML=l.length?'<p class="tag">'+l.filter(function(s){return s.registered}).length+' registrados de '+l.length+'</p>'+l.map(function(s){return '<div class="rowi"><span>'+esc(s.num)+' · '+esc(s.nombre)+'</span><span>'+(s.registered?'<button class="g mini" data-a="rs" data-n="'+esc(s.num)+'">Restablecer</button> ':'<span class="tag">Pendiente</span> ')+'<button class="g mini" data-a="rm" data-n="'+esc(s.num)+'">Eliminar</button></span></div>'}).join(""):'<p class="tag">Todavía no hay socios cargados.</p>'})}
+function drawDoors(d){$("adoors").innerHTML=Object.keys(d).sort().map(function(k){return '<div class="rowi"><span><b>'+esc(k)+'</b> · '+esc(d[k])+'</span><span><button class="g mini" data-a="qr" data-id="'+esc(k)+'" data-n="'+esc(d[k])+'">QR</button> <button class="g mini" data-a="del" data-id="'+esc(k)+'">Borrar</button></span></div>'}).join("")}
+function qrPoster(id,name){lib("https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js").then(function(){
+ var q=qrcode(0,"Q");q.addData(location.origin+location.pathname+"?puerta="+id);q.make();
+ var W=1200,H=1600,c=document.createElement("canvas");c.width=W;c.height=H;var x=c.getContext("2d");
+ var g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,"#060912");g.addColorStop(1,"#1e1450");x.fillStyle=g;x.fillRect(0,0,W,H);
+ x.textAlign="center";x.fillStyle="#fff";x.font="bold 84px sans-serif";x.fillText("TIMBRE COVIDE",W/2,160);
+ x.fillStyle="#4cc9f0";x.font="44px sans-serif";x.fillText("Tocá el timbre desde tu celular",W/2,235);
+ x.fillStyle="#fff";x.beginPath();x.roundRect(W/2-450,320,900,900,48);x.fill();
+ var n=q.getModuleCount(),s=Math.floor(820/n),o=(W-s*n)/2;x.fillStyle="#060912";
+ for(var r=0;r<n;r++)for(var k=0;k<n;k++)if(q.isDark(r,k))x.fillRect(o+k*s,360+(820-s*n)/2+r*s,s,s);
+ x.fillStyle="#fff";x.font="bold 110px sans-serif";x.fillText("ACCESO "+id,W/2,1325);
+ x.fillStyle="#4cc9f0";x.font="56px sans-serif";x.fillText(name,W/2,1410);
+ x.fillStyle="#8b97b8";x.font="30px sans-serif";x.fillText("Escaneá el código, buscá a quién visitás y esperá la respuesta",W/2,1510);
+ var a=document.createElement("a");a.download="QR-Acceso-"+id+".png";a.href=c.toDataURL("image/png");a.click()})}
+
+if(DOOR){$("v").classList.remove("hide");initV()}
+else if(ADMIN){$("a").classList.remove("hide");initA()}
+else{$("s").classList.remove("hide");initS()}
+</script>
+</body></html>
